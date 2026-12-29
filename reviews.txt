@@ -1,0 +1,4 @@
+R.TANUSHREE|5|hello tanu
+Priya|5|Beautiful flowers and fast delivery
+Anjali|4|Very fresh and nicely packed
+{"name":"GEETHA","product":"Rose Bouquet","rating":5,"review":"very fresh flowers","date":"29-12-2026"}

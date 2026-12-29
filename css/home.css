@@ -1,0 +1,304 @@
+/* ===============================
+   HOME PAGE FIXED LAYOUT
+================================ */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f5e6f7;
+}
+
+/* ================= NAVBAR ================= */
+
+header {
+    background: #ff4fa3;
+    padding: 15px 40px;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: bold;
+    color: white;
+    font-size: 20px;
+}
+
+.search-bar input {
+    padding: 8px 15px;
+    width: 300px;
+    border-radius: 20px;
+    border: none;
+}
+
+.icons a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+/* ================= BANNER ================= */
+
+.banner {
+    width: 90%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.banner-img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.banner-video {
+    width: 60%;
+    margin-top: 15px;
+    border-radius: 15px;
+}
+
+/* ================= SECTIONS ================= */
+
+.section {
+    width: 90%;
+    margin: 40px auto;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    color: #e60073;
+}
+
+/* ================= PRODUCTS ================= */
+
+.product-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ================= REVIEWS ================= */
+.hide-product {
+    display: none !important;
+}
+
+.review-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.review-box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* ================= BLOG ================= */
+
+.blog-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.blog-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ================= FOOTER ================= */
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    border-top: 2px solid #ff4fa3;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #e60073;
+}
+
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+    .product-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .review-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .blog-row {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-video {
+        width: 80%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-bar input {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .product-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .review-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .banner-video {
+        width: 100%;
+    }
+}
+
+.reviews {
+    width: 85%;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.review-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.section {
+    width: 90%;
+    margin: auto;
+}
+
+.blog-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    /* makes it responsive */
+}
+
+.blog-card {
+    flex: 1 1 300px;
+    /* minimum width 300px */
+    border: 1px solid #ccc;
+    padding: 15px;
+    text-align: center;
+}
+
+.blog-card img {
+    width: 100%;
+    height: auto;
+}
+
+.section-header a {
+    text-decoration: none;
+    color: inherit;
+    /* keeps same text color */
+}
+
+.social-section {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.social-section h3 {
+    font-size: 22px;
+    color: #ff4da6;
+    margin-bottom: 15px;
+}
+
+.social-icons {
+    display: flex;
+    /* make icons in a row */
+    justify-content: center;
+    /* center them horizontally */
+    gap: 20px;
+    /* space between icons */
+    align-items: center;
+    /* vertical alignment */
+}
+
+.social-icons img {
+    width: 50px;
+    /* uniform size */
+    height: 50px;
+    border-radius: 50%;
+    /* optional round icons */
+    transition: transform 0.3s, opacity 0.3s;
+    margin: 100px;
+}
+
+.social-icons a:hover img {
+    transform: scale(1.2);
+    opacity: 0.8;
+}
+
+/* Responsive for smaller screens */
+@media(max-width:480px) {
+    .social-icons img {
+        width: 40px;
+        height: 40px;
+    }
+}

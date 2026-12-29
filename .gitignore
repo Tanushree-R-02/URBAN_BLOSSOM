@@ -1,0 +1,12 @@
+# Local database configuration
+config.php
+
+# Personal shortcut files
+*.lnk
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
