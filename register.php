@@ -1,13 +1,13 @@
 <?php
-include "config.php";
+require_once "db.php";
 
 if (isset($_POST['register'])) {
 
-    $name = $_POST['name'];
-    $email = $_POST['email'];
+    $name = trim($_POST['name']);
+    $email = trim($_POST['email']);
     $password = $_POST['password'];
 
-    // Simple strong password condition
+    // Strong password validation
     if (
         strlen($password) < 8 ||
         !preg_match("/[A-Z]/", $password) ||
@@ -19,19 +19,36 @@ if (isset($_POST['register'])) {
     } else {
 
         // Check duplicate email
-        $check = mysqli_query($conn, "SELECT * FROM users WHERE email='$email'");
+        $check = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $check->bind_param("s", $email);
+        $check->execute();
 
-        if (mysqli_num_rows($check) > 0) {
+        $result = $check->get_result();
+
+        if ($result->num_rows > 0) {
+
             echo "<script>alert('Email already exists!');</script>";
         } else {
 
-            $sql = "INSERT INTO users (name, email, password)
-                    VALUES ('$name', '$email', '$password')";
+            // Hash password before storing
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-            if (mysqli_query($conn, $sql)) {
+            $stmt = $conn->prepare(
+                "INSERT INTO users (name, email, password) VALUES (?, ?, ?)"
+            );
+
+            $stmt->bind_param("sss", $name, $email, $hashedPassword);
+
+            if ($stmt->execute()) {
                 echo "<script>alert('Registration Successful!'); window.location='login.php';</script>";
+            } else {
+                echo "<script>alert('Registration Failed! Please try again.');</script>";
             }
+
+            $stmt->close();
         }
+
+        $check->close();
     }
 }
 ?>
@@ -45,17 +62,36 @@ if (isset($_POST['register'])) {
 </head>
 
 <body>
+
     <div class="form-container">
         <h2>Register</h2>
+
         <form method="POST" onsubmit="return validateRegister()">
-            <input type="text" name="name" placeholder="Full Name" required>
-            <input type="email" name="email" placeholder="Email" required>
-            <input type="password" name="password" id="regPass" placeholder="Password" required>
+
+            <input type="text" name="name"
+                placeholder="Full Name" required>
+
+            <input type="email" name="email"
+                placeholder="Email" required>
+
+            <input type="password" name="password"
+                id="regPass" placeholder="Password" required>
+
             <button type="submit" name="register">Register</button>
-            <p>Already have an account? <a href="login.php">Login</a></p>
+
+            <p>Already have an account?
+                <a href="login.php">Login</a>
+            </p>
+
         </form>
     </div>
+
     <script src="js/script.js"></script>
+
 </body>
 
 </html>
+
+<?php
+$conn->close();
+?>
